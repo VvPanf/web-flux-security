@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: web-flux-security
+  r2dbc:
+    url: r2dbc:pool:postgres://localhost:5432/webflux_security
+    username: postgres
+    password: postgres
+  flyway:
+    url: jdbc:postgresql://localhost:5432/webflux_security
+    user: postgres
+    password: postgres
+    location: classpath:db/migration
+
+jwt:
+  password:
+    encoder:
+      secret: mYSecreTStrIng
+      iteration: 64
+      keyLength: 256
+  secret: super-secret
+  expiration: 3600
+  issuer: webfluxsecurity
